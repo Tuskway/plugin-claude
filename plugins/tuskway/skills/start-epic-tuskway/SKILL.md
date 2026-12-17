@@ -21,7 +21,7 @@ Resolve the workspace before `epic_create` or `notes_write`. URLs and remotes ar
 1. Use a URL or an explicit workspace. Drop userinfo, query, and fragment.
 2. Otherwise reuse one workspace this conversation already settled. A new workspace replaces it.
 3. Otherwise `epic_list` with no workspace. One workspace: use it. Several: match `trackerRepo` only when the named delivery directory is its own git toplevel. A nested folder does not inherit the outer remote. Otherwise ask and list the workspaces.
-4. Read the connected schema. Pass only values you have. No connection: stop. Do not install or write repo config.
+4. Read the connected schema. Pass only values you have. No connection: stop. Do not change the setup or write repo config.
 
 ## Steps
 

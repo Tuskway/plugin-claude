@@ -21,7 +21,7 @@ Resolve them before `ticket_plan`. [Target resolution](references/target.md).
 1. Use a URL or an explicit workspace and epic. Drop userinfo, query, and fragment.
 2. Otherwise reuse one settled target.
 3. Otherwise `epic_list` with no workspace. A remote counts only when the named delivery directory is its own git toplevel. Otherwise ask. A bare key does not select an epic.
-4. Read the schema. No connection: stop. Do not install.
+4. Read the schema. No connection: stop. Do not change the setup.
 
 ## Steps
 

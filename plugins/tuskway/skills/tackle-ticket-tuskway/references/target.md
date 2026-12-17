@@ -4,9 +4,9 @@ Use this when the main skill says to resolve a workspace, epic, and ticket key. 
 
 ## URL
 
-Take the path only. Drop userinfo, query, and fragment, and do not print a remote that still contains credentials.
+Take the path only. Drop userinfo, query, and fragment, and do not print a remote that still carries a user name or password.
 
-`https://tuskway.com/w/fixture/epics/receipts/files?path=tickets%2FT2.md`
+`<host>/w/fixture/epics/receipts/files?path=tickets%2FT2.md`
 
 - workspace: `fixture`
 - epic: `receipts`
@@ -20,11 +20,10 @@ A handoff line that contains that URL is enough. A different host with the same 
 
 When it has several, list epics and compare `trackerRepo` with the delivery repo's origin:
 
-- `git@github.com:acme/receipts.git` matches `acme/receipts`
-- `https://github.com/acme/receipts.git` matches `acme/receipts`
-- `https://gitlab.com/group/sub/receipts.git` matches `group/sub/receipts`
+- an SSH or HTTPS remote for `acme/receipts` on GitHub matches `acme/receipts`
+- a remote for `group/sub/receipts` on GitLab matches `group/sub/receipts`, with every group level kept
 
-Match only a remote you read from the delivery repo the user named. Run the remote command in that directory, and use it only when that directory is the git toplevel. A fixture or package nested inside a larger checkout does not inherit the outer remote. No remote of its own means ask. Linear and Jira identifiers do not identify a delivery repo. Archived epics are omitted from the list unless you pass `includeArchived`; naming one still opens it in `epic_get`.
+Match only a remote you read from the delivery repo the user named. Read the origin remote of that directory, and use it only when that directory is the git toplevel. A fixture or package nested inside a larger checkout does not inherit the outer remote. No remote of its own means ask. Linear and Jira identifiers do not identify a delivery repo. Archived epics are omitted from the list unless you pass `includeArchived`; naming one still opens it in `epic_get`.
 
 Zero matches, or more than one, means ask. A bare key such as `T5` does not choose an epic, even when only one of the candidates looks ready. Show the candidate slugs and titles. Do not pick the first row. Reading both briefs to compare them is allowed. Starting either one is not.
 

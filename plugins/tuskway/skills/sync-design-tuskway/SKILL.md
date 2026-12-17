@@ -21,13 +21,13 @@ Resolve workspace and epic before any call that needs them. [Target resolution](
 1. Use a URL or an explicit workspace and epic. Drop userinfo, query, and fragment.
 2. Otherwise reuse one settled target.
 3. Otherwise `epic_list` with no workspace. A remote counts only when the named delivery directory is its own git toplevel. Otherwise ask.
-4. Read the schema. No connection: stop. Do not install.
+4. Read the schema. No connection: stop. Do not change the setup.
 
 ## Find the merged work
 
 1. The user named a pull request: use that one. Read its body. If it is not merged, stop.
 2. Otherwise `ticket_list` for `done` and `in_review`. `ticket_get` each key and keep `url`.
-3. Search merged pull requests for that url on a line `Tuskway: <title> — <url>`. GitHub: `gh pr list --state merged --search "<url> in:body"`. GitLab: `glab mr list --search "<url>"`. Several `Tuskway:` lines in one pull request are several tickets. Handle each one. Two merged pull requests with the same url are ambiguous: stop and ask. Do not pick. If that pull request names a repo and the ticket names a different repo, do not select it.
+3. Search merged pull requests for that url on a line `Tuskway: <title> — <url>`. On GitHub or GitLab, use the host's own pull request search, limited to merged ones, with the url as the query. Several `Tuskway:` lines in one pull request are several tickets. Handle each one. Two merged pull requests with the same url are ambiguous: stop and ask. Do not pick. If that pull request names a repo and the ticket names a different repo, do not select it.
 4. Only when that search is empty, a ticket key or tracker key that is a whole token in the branch or title is a candidate. `T20` is not `T2`. A key only in the body, a review, or a comment is not a candidate. One candidate is not a match. A matching repo is not corroboration. List every candidate number and ask the user to name one pull request. Do not pick.
 5. No merged pull request and no candidate: stop. Do not invent a diff and do not write.
 

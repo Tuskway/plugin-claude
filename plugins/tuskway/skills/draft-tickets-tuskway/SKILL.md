@@ -21,7 +21,7 @@ Resolve workspace and epic before any other call. [Target resolution](references
 1. Use a URL or an explicit workspace and epic. Drop userinfo, query, and fragment.
 2. Otherwise reuse one settled target. A new target replaces it.
 3. Otherwise `epic_list` with no workspace. Match `trackerRepo` only when the named delivery directory is its own git toplevel. A nested folder does not inherit the outer remote. Not exactly one non-archived epic: ask. A bare key does not select an epic.
-4. Read the schema. Pass only values you have. No connection: stop. Do not install.
+4. Read the schema. Pass only values you have. No connection: stop. Do not change the setup.
 
 ## Steps
 

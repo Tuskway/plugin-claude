@@ -1,16 +1,8 @@
-# Client notes
+# Sign-in notes
 
-Sign-in lines for when `epic_list` is present and the server rejected the call. These are not install commands. If the tool is missing, the user installs from the plugin README. Do not invent a command for a client that is not in the table.
+Use these only when `epic_list` is present and the server rejected the call. They do not add the connector. If the tool is missing, the user adds the connector from the plugin README.
 
-| Client | Sign in |
-|---|---|
-| Claude Code | `/mcp`, select `plugin:tuskway:tuskway` |
-| Cursor | Cursor's sign-in prompt |
-| Grok Bot | Through the Cursor install |
-| Codex | `codex mcp login tuskway` |
-| Copilot CLI | `/mcp auth tuskway` |
-| Grok Build | `/mcps`, select tuskway, press `i` |
-| OpenCode | `opencode mcp auth tuskway` |
-| Pi | `pi mcp login tuskway` |
+- Claude: open the connector or MCP settings, find Tuskway, and sign in again.
+- Any other client: ask the user to sign in to Tuskway from that client's own MCP settings. Do not invent a step for it.
 
-The hosted server is `https://tuskway.com/mcp`. This skill does not register an OAuth client and does not store a token.
+This skill does not register an OAuth client and does not store a token.
